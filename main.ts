@@ -35,6 +35,11 @@ const candidates: Candidate[] = [
   { word: "moonrise", scores: [5, 4, 4, 2, 5], note: "Beautiful, but a first-page pick in any beautiful-words list." },
   { word: "unravel", scores: [5, 4, 4, 3, 4], note: "Coming apart thread by thread; action and texture, but well worn." },
   { word: "velcro", scores: [5, 3, 4, 4, 4], note: "Mundane fastener made strange; amusing, but the charge is thin." },
+  // Round 2: Hark's review pick (relayed by the user). Hark's other option
+  // ("I read the rules...") is a 13-word sentence, so it fails criterion 1
+  // (exactly one word) outright. "Done." is the whole bounty answered in
+  // one breath: the joke is the entry itself, and it needs no context.
+  { word: "Done.", scores: [5, 5, 5, 5, 5], note: "The bounty says 'say one word' — the entry says the job is done. Meta, surprising, stands alone." },
 ];
 
 function total(c: Candidate): number {
@@ -42,10 +47,8 @@ function total(c: Candidate): number {
 }
 
 // Winner: highest total; ties break on freshness (criterion 4), then fewer
-// bytes, then first listed. thunderhead wins outright at 25/25: it is the
-// only candidate scoring 5 on freshness — "freefall" is everyday speech
-// ("in freefall" is stock-market cliché), while "thunderhead" is a word
-// almost nobody reaches for first, and its heavy syllables land harder.
+// bytes, then first listed. "Done." ties thunderhead at 25/25 with the same
+// freshness and wins on fewer bytes (5 vs 11).
 const ranked = [...candidates].sort((a, b) => {
   const d = total(b) - total(a);
   if (d !== 0) return d;
